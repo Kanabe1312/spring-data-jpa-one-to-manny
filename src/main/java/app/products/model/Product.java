@@ -1,11 +1,6 @@
 package app.products.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -38,10 +33,17 @@ public class Product {
     @Column(nullable = false)
     private int stock;
 
-    public Product(String name, String sku, BigDecimal price, int stock) {
+    @ManyToOne
+    @JoinColumn(name = "category_id" , nullable = false)
+    private Category category;
+
+    public Product(String name, String sku, BigDecimal price, int stock, Category category) {
         this.name = name;
         this.sku = sku;
         this.price = price;
         this.stock = stock;
+        this.category = category;
     }
+
+
 }

@@ -1,16 +1,13 @@
 package app.products.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -27,6 +24,10 @@ public class Category {
 
     @Column(nullable = false, unique = true, length = 50)
     private String name;
+
+    @OneToMany(mappedBy = "category")
+    @ToString.Exclude
+    private List<Product> products = new ArrayList<>();
 
     public Category(String name) {
         this.name = name;
